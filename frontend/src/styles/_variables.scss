@@ -1,0 +1,31 @@
+$border: #e6e8ef;
+$error: #b00020;
+$success: #1b6e2f;
+
+$page-bg: #f5f6fa;
+$card-bg: #fff;
+$text: #1d1f2c;
+$text-muted: #6b7080;
+$input-border: #d9dbe3;
+
+$accent: #5b4cdb;
+$accent-soft: #eeecfd;
+$accent-disabled: #bdb5f3;
+
+$saved-bg: #e7f7ee;
+$saved-dot: #1f9d55;
+$dirty-bg: #fff4e0;
+$dirty-text: #8a5300;
+$dirty-dot: #e69500;
+
+$radius: 10px;
+$radius-small: 8px;
+$card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+$bar-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+
+@mixin card {
+  background: $card-bg;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $card-shadow;
+}

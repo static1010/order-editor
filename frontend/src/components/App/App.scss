@@ -1,0 +1,24 @@
+// The title and the order/customer cards share the first row; everything else spans the full width.
+// OrderEditor renders a fragment, so its sections are direct children of this grid.
+.page {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > h1 {
+    grid-column: 1;
+  }
+
+  // The order/customer cards (the first section after the title)
+  > h1 + section {
+    grid-column: 2;
+  }
+}

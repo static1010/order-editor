@@ -1,0 +1,51 @@
+@use 'variables' as *;
+
+body {
+  margin: 0;
+  background: $page-bg;
+  color: $text;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+}
+
+button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text;
+  background: $card-bg;
+  border: 1px solid $border;
+  border-radius: $radius-small;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+input[type='text'],
+input[type='search'] {
+  font: inherit;
+  color: $text;
+  border: 1px solid $input-border;
+  border-radius: $radius-small;
+  padding: 0.55rem 0.75rem;
+  background: $card-bg;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid $accent;
+  outline-offset: 2px;
+}
