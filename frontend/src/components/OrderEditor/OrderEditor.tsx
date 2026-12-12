@@ -30,7 +30,7 @@ function OrderEditor({ order, products }: Props) {
   const validation = validateDraft(items);
   const productsById = new Map(products.map((product) => [product.id, product]));
   // Live preview while editing; the server recalculates the real totals on save
-  const totalCents = items.reduce((sum, item) => {
+  const totalPrice = items.reduce((sum, item) => {
     const product = productsById.get(item.productId);
     const quantity = parseQuantity(item.quantityInput);
     if (!product || quantity === null) {
@@ -73,7 +73,7 @@ function OrderEditor({ order, products }: Props) {
       </fieldset>
 
       <SaveBar
-        totalCentsLabel={formatCents(totalCents)}
+        totalPriceLabel={formatCents(totalPrice)}
         hasInvalidLines={Object.keys(validation.itemErrors).length > 0}
         isDirty={isDirty}
         isSaving={isSaving}

@@ -25,7 +25,8 @@ export type Order = {
   customer: Customer;
   currency: string;
   items: OrderItem[];
-  totalCents: number;
+  // Integer cents (EUR)
+  totalPrice: number;
   updatedAt: string;
 };
 

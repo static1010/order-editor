@@ -15,7 +15,7 @@ describe('order-service', () => {
       ['p-001', 4],
       ['p-003', 1]
     ]);
-    expect(order.totalCents).toBe(4 * 8900 + 6450);
+    expect(order.totalPrice).toBe(4 * 8900 + 6450);
   });
 
   it('calculates line totals and the order total from the catalog prices', () => {
@@ -25,7 +25,7 @@ describe('order-service', () => {
     ]);
 
     expect(order.items.map((item) => item.lineTotalCents)).toEqual([4 * 8900, 3 * 2490]);
-    expect(order.totalCents).toBe(4 * 8900 + 3 * 2490);
+    expect(order.totalPrice).toBe(4 * 8900 + 3 * 2490);
   });
 
   it('merges duplicate products by summing their quantities', () => {
@@ -71,6 +71,6 @@ describe('order-service', () => {
 
     const saved = await saveOrder(items);
     expect(getOrder()).toBe(saved);
-    expect(saved.totalCents).toBe(38900);
+    expect(saved.totalPrice).toBe(38900);
   });
 });

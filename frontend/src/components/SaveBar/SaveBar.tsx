@@ -4,7 +4,7 @@ import type { SaveStatus } from '../OrderEditor/OrderEditor';
 import type { DraftValidation } from '../../utils/validate-draft';
 
 type Props = {
-  totalCentsLabel: string;
+  totalPriceLabel: string;
   hasInvalidLines: boolean;
   isDirty: boolean;
   isSaving: boolean;
@@ -17,7 +17,7 @@ type Props = {
 };
 
 function SaveBar({
-  totalCentsLabel,
+  totalPriceLabel,
   hasInvalidLines,
   isDirty,
   isSaving,
@@ -33,7 +33,7 @@ function SaveBar({
   return (
     <section aria-label="Save order" className={styles.saveBar}>
       <p className={styles.total}>
-        <strong>Total:</strong> <output aria-label="Order total">{totalCentsLabel}</output>
+        <strong>Total:</strong> <output aria-label="Order total">{totalPriceLabel}</output>
         {hasInvalidLines && <span className={styles.hint}> (lines with an invalid quantity are not counted)</span>}
       </p>
 

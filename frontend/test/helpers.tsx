@@ -28,7 +28,7 @@ export const ORDER: Order = {
       lineTotalCents: 35600
     }
   ],
-  totalCents: 35600,
+  totalPrice: 35600,
   updatedAt: '2026-12-08T10:00:00.000Z'
 };
 
@@ -44,7 +44,7 @@ export function buildOrder(items: { productId: string; quantity: number }[]): Or
       lineTotalCents: product.price * quantity
     };
   });
-  return { ...ORDER, items: orderItems, totalCents: orderItems.reduce((sum, item) => sum + item.lineTotalCents, 0) };
+  return { ...ORDER, items: orderItems, totalPrice: orderItems.reduce((sum, item) => sum + item.lineTotalCents, 0) };
 }
 
 export const mockServer = setupServer(

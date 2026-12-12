@@ -75,7 +75,7 @@ export function buildOrder(items: readonly OrderItemInput[]): Order {
     customer: CUSTOMER,
     currency: CURRENCY,
     items: orderItems,
-    totalCents: orderItems.reduce((sum, item) => sum + item.lineTotalCents, 0),
+    totalPrice: orderItems.reduce((sum, item) => sum + item.lineTotalCents, 0),
     updatedAt: new Date().toISOString()
   };
 }

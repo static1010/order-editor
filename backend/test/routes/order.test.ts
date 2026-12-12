@@ -22,7 +22,7 @@ describe('order routes', () => {
     expect(response.body.order.number).toBe('ORD-2026-0001');
     expect(response.body.order.customer.name).toBe('Autohaus Nord GmbH');
     expect(response.body.order.items).toHaveLength(2);
-    expect(response.body.order.totalCents).toBe(42050);
+    expect(response.body.order.totalPrice).toBe(42050);
   });
 
   it('PUT /api/order saves items, ignores client prices and merges duplicates', async () => {
@@ -33,14 +33,14 @@ describe('order routes', () => {
           { productId: 'p-002', quantity: 1, price: 1 },
           { productId: 'p-002', quantity: 3 }
         ],
-        totalCents: 1
+        totalPrice: 1
       });
 
     expect(response.status).toBe(200);
     expect(response.body.order.items).toEqual([
       expect.objectContaining({ productId: 'p-002', quantity: 4, price: 21900, lineTotalCents: 87600 })
     ]);
-    expect(response.body.order.totalCents).toBe(87600);
+    expect(response.body.order.totalPrice).toBe(87600);
 
     const reloaded = await request(expressApp).get('/api/order');
     expect(reloaded.body.order.items).toEqual(response.body.order.items);
@@ -95,6 +95,6 @@ describe('order routes', () => {
 
     const retried = await request(expressApp).put('/api/order').send(body);
     expect(retried.status).toBe(200);
-    expect(retried.body.order.totalCents).toBe(37800);
+    expect(retried.body.order.totalPrice).toBe(37800);
   });
 });
